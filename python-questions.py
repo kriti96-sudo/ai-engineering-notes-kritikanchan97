@@ -16,34 +16,6 @@ for error in error_logs("large.log"):
     print(error)
 
               
-## Given a list of sentences, write Python code to tokenize and count word frequencies, ignoring stopwords.
-
-import nltk
-from nltk.corpus import stopwords
-from nltk.tokenize import word_tokenize
-from collections import Counter
-
-nltk.download("punkt")
-nltk.download("stopwords")
-
-def word_frequencies(sentences):
-    stop_words = set(stopwords.words("english"))
-    words = []
-
-    for sentence in sentences:
-        tokens = word_tokenize(sentence.lower())
-        words += [w for w in tokens if w.isalpha() and w not in stop_words]
-
-     return Counter(words)
-
-## Example:
-
-sentences = [
-    "This is a simple sentence.",
-    "This sentence is very simple."
-]
-
-print(word_frequencies(sentences))
 
 ## Method 2: without nltk 
 
@@ -88,42 +60,6 @@ print("Function value:", x**2)
 it scores how important a word is to a document in a collection by combining term frequency (TF) — how often the word appears in that document — 
 with inverse document frequency (IDF) — how rare the word is across all documents. Common words get low scores; distinctive words get high scores.
 """
-import math
-from collections import Counter
-
-def tfidf(documents):
-    docs = [doc.lower().split() for doc in documents]
-    n = len(docs)
-
-    vocab = sorted(set(word for doc in docs for word in doc))
-    vectors = []
-
-    for doc in docs:
-        counts = Counter(doc)
-        vector = []
-
-        for word in vocab:
-            tf = counts[word] / len(doc)
-            df = sum(word in d for d in docs)
-            idf = math.log(n / (1 + df)) + 1
-            vector.append(tf * idf)
-
-        vectors.append(vector)
-
-    return vocab, vectors
-
-# Example:
-    
-docs = [
-    "cat sat mat",
-    "dog sat mat",
-    "cat dog"
-]
-
-vocab, vectors = tfidf(docs)
-
-print(vocab)
-print(vectors)
 
 ## Build a simple feedforward neural network in NumPy to classify points in 2D space.
 
