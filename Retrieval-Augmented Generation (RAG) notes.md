@@ -350,6 +350,78 @@ flowchart TD
     style F fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
 ```
 
+## The Three Building Blocks: (Agentic RAG has three building blocks)
+
+1. The Agent (The Brain)
+
+- This is the researcher's mind. It is an LLM that does the thinking. It reads the question, plans the next step, recommends the tool, and evaluates the result.
+
+2. The Tools (The Hands)
+
+These are the resources our researcher can reach for. A real researcher uses different sources for different questions. The agent has the same options:
+
+- Vector search: for finding text by meaning over documents
+- Keyword search: for exact term matches
+- SQL query: for structured data in a database
+- Web search: for fresh information on the internet
+- Knowledge graph query: for relationships between entities
+
+3. The Loop (The Workflow)
+
+- ties the agent and the tools together. It calls the agent, runs the tool the agent recommended, feeds the result back to the agent, and repeats.
+- Across the loop, the runtime keeps track of every past step - This running record is called the scratchpad or agent memory.
+- The agent reads this record on every step so it knows what it has already tried and what it has already learned.
+
+# Note: 
+he LLM inside the agent does not call the tool itself. The LLM only outputs text - the name of the tool to use and the arguments. The runtime around the LLM is what actually calls the tool and feeds the result back.
+
+
+## Standard RAG vs Agentic RAG
+
+| Aspect | Standard RAG | Agentic RAG |
+|---|---|---|
+| Flow | Fixed pipeline | Dynamic loop |
+| Number of retrievals | Usually one | Multiple, as needed |
+| Tools used | Usually one (vector search) | Multiple (vector, SQL, Web, Knowledge Graph, etc.) |
+| Query rewriting | Usually not included | Supported |
+| Quality check on retrieved chunks | Usually not included | Yes |
+| Multi-hop questions | Limited capability | Can handle complex multi-hop questions |
+| Latency | Low | Higher |
+| Cost | Low | Higher |
+| Complexity to build | Simple | More complex |
+
+
+# When to Use Agentic RAG
+Use Agentic RAG when:
+
+- The user asks multi-hop questions that need information from more than one search.
+- The data lives in multiple sources (vector DB, SQL, web, files).
+- The questions are ambiguous and need rewriting before retrieval.
+- The quality of retrieval matters more than latency, like in research, legal, or medical use cases.
+- The system needs to decide if retrieval is even needed. For greetings or small talk, no retrieval is needed.
+
+Use Standard RAG when:
+
+- The questions are simple and direct.
+- The data lives in one place.
+- Latency and cost matter more than depth.
+
+
+## Limitations of Agentic RAG
+
+- Higher latency. Each loop step is one or more LLM calls. The user waits longer.
+- Higher cost. Each loop step is one LLM call, and the tool results are fed back into the next prompt. More steps mean more tokens, which means a higher API bill.
+- Harder to debug. The agent's decisions are not fixed. The same question can take different paths on different runs.
+- Can loop too long. Without a stopping rule, the agent can keep retrying and never stop. Common stopping rules are: the LLM signals it is done, the agent's
+- confidence in the answer is high enough, or a max step count is hit.
+- More moving parts. We need to design tools, prompts, evaluation steps, and stopping rules. A simple system becomes a complex one.
+
+## BM25 (BM stands for Best Matching, and 25 is simply the version number)
+
+# The problem: ranking documents for a query:
+
+
+
 
 
 
