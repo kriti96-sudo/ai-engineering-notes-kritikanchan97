@@ -173,7 +173,7 @@ Disadvantage:
 Document structure based chunking:
 
 - Document structure based chunking means we use the headings, sections, and tables that already exist in the document, and we cut along those lines.
-- Many of our documents are not plain text. A Markdown file has # and ## headings. An HTML page has <h1> and <h2> tags.
+- Many of our documents are not plain text. A Markdown file has # and ## headings. An HTML page has h1 and h2 tags.
 - A PDF has chapters. A code file has functions and classes.
 
 Advantage:
@@ -305,34 +305,50 @@ This means three things:
 - Context Engineering is the bigger discipline of designing the entire information environment the model sees. It includes the prompt, but also the system instructions, the retrieved documents, the examples, the tool outputs, the memory, the conversation history, and the output format.
 
 
-   +-------------------------------------------------+
-   |  CONTEXT WINDOW (Context Engineering scope)     |
-   |                                                 |
-   |   System prompt                                 |
-   |   Examples (few-shot)                           |
-   |   Retrieved documents (RAG)                     |
-   |   Tools and tool descriptions                   |
-   |   Memory                                        |
-   |   Conversation history                          |
-   |   Tool results                                  |
-   |                                                 |
-   |   +-----------------------------------------+   |
-   |   |  PROMPT (Prompt Engineering scope)      |   |
-   |   |                                         |   |
-   |   |  "Summarize this article in three       |   |
-   |   |   bullet points for a non-technical     |   |
-   |   |   reader."                              |   |
-   |   +-----------------------------------------+   |
-   |                                                 |
-   +-------------------------------------------------+
+CONTEXT WINDOW (Context Engineering scope) -> System prompt -> Examples (few-shot) -> Retrieved documents (RAG) -> Tools and tool descriptions -> Memory -> Conversation history -> Tool results
+
+PROMPT (Prompt Engineering scope) -> "Summarize this article in three bullet points for a non-technical reader."
+
+
+## What is Agentic RAG?
+
+- Agentic RAG is a system where an AI Agent drives the retrieval process. Instead of one fixed retrieve-then-generate step, the agent decides every step in a loop.
+
+The agent decides:
+
+- Does this question even need retrieval?
+- Which tool or data source should we use?
+- What should the search query look like?
+- Are the retrieved chunks good enough to answer?
+- Should we retrieve again with a better query?
+- Should we combine results from multiple sources?
+- When can we stop and write the final answer?
 
 
 
+## Agentic RAG Workflow
 
+```mermaid
+flowchart TD
+    A["User Question"] --> B["AI Agent (LLM)"]
 
+    B -->|"Decides whether retrieval is needed<br/>Selects tool and formulates query"| C["Retrieval Tool<br/>(Vector DB / SQL / Web / Graph)"]
 
+    C -->|"Returns relevant chunks"| D["AI Agent (LLM)"]
 
+    D --> E{"Is the retrieved information<br/>good enough?"}
 
+    E -->|"No - Refine query and retrieve again"| C
+    E -->|"Yes"| F["Generate Final Answer"]
+
+    F --> G["User Response"]
+
+    style B fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style D fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style C fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style E fill:#fef3c7,stroke:#d97706,color:#78350f
+    style F fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+```
 
 
 
